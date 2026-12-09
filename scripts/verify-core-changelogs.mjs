@@ -24,10 +24,10 @@ const sources = JSON.parse(fs.readFileSync(sourcesPath, "utf8"));
 const ALLOWED_LABS = Object.keys(sources?.pillars?.labs?.labs || {});
 
 const RESTRICTED_PATTERNS = [
-  { label: "customer/partner name", re: /\b(king\s+price|porcupine|roam\s*&\s*root|rivr|tracker|caplia|aura)\b/i },
+  { label: "customer/partner name", re: /\b(king\s+price|porcupine|roam\s*&\s*root|rivr|tracker|caplia|aura|watch\s+manager|shelleyes|mediamtx|lingbot|zoho|twilio|payfast|paystack|superwall|cuedesk|mailchimp|simcontrol|mylifeline|shoprite|spar|tracelet)\b/i },
   { label: "grant/funding bid", re: /\b(grantify|sovereign\s+ai|flexigrant|hmrc|seed\s+deck|fundrais|investor\s+portal)\b/i },
-  { label: "private repo/infra identifier", re: /\b(wolf-server|wolf-enterprise-frontend|wolf-sia-platform|api-v2|mongodb|postgres|prisma)\b/i },
-  { label: "API route path", re: /(^|[\s`"'])\/api\/[a-z0-9_-]+/i },
+  { label: "private repo/infra identifier", re: /\b(wolf-server|wolf-enterprise-frontend|wolf-sia-platform|api-v2|mongodb|postgres|prisma|cloud\s+run|gke|terraform|crashlytics|rapidocr|rt-detr|environment\s+agency|swagger|expo|apple\s+search\s+ads|wolf-hours-v1|gpsStatus|hdop|maxPlaces)\b/i },
+  { label: "API/internal route path", re: /(^|[\s`"'(])(\/api\/|\/enterprise\/)[a-z0-9_-]*/i },
 ];
 
 function parseFrontmatter(content) {
