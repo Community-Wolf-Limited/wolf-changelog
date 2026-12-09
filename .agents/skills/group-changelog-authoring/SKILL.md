@@ -81,9 +81,11 @@ Never expose third-party brands, security/response partners, advertising platfor
    date: "YYYY-MM-DD"
    tags: ["Operations", "Telemetry"]
    period: "Weekly Update" # or "Monthly Milestone"
+   weight: 3               # Required: 1..5 for weekly updates, 1..10 for monthly rollups
    lab: "Risk Intelligence" # Required inside changelog/labs/
    ---
    ```
+   - **Weight rubric:** Use `1–5` for weekly entries (`1` polish/fixes, `2` incremental feature, `3` significant feature wave, `4` major capability release, `5` flagship launch) and `1–10` for full-month historical rollups. Never print raw `weight` numbers in public prose.
 4. **Self-audit before verifying:**
    - Scan every proper noun and every `` `backticked` `` term in new/edited MDX files and PR text against the Canonical Generalisation Table.
    - If you encounter a new vendor, partner, or internal term not yet caught by `scripts/verify-core-changelogs.mjs`, add it to `RESTRICTED_PATTERNS` in `scripts/verify-core-changelogs.mjs`.

@@ -43,10 +43,16 @@ description: "One or two sentences explaining what moved and why it matters."
 date: "YYYY-MM-DD"
 tags: ["Operations", "Mobile", "Telemetry"]
 period: "Weekly Update" # or "Monthly Milestone"
+weight: 3               # Required: 1..5 for weekly updates, 1..10 for monthly rollups
 lab: "Risk Intelligence" # Required inside changelog/labs/ ("Risk Intelligence" or "Spatial Intelligence")
 images: ["demo.png"]    # Optional: files in public/changelog/<pillar>/images/
 ---
 ```
+
+### Weight Rubric (`weight`)
+- **Weekly updates (`1–5`):** `1` = polish/fixes, `2` = incremental feature, `3` = significant feature wave, `4` = major capability release, `5` = flagship platform launch.
+- **Monthly milestone rollups (`1–10`):** Scaled proportionally across the full month's shipped product shift (`1–2` = quiet maintenance month, `5–7` = strong multi-feature month, `8–10` = flagship platform-shift month).
+- Used internally by the visual **Shipping Velocity** swimlane and momentum curve; never print raw numeric scores in prose.
 
 ## GitHub-Driven Workflow
 
