@@ -83,7 +83,7 @@ export default async function HomePage({ searchParams }: PageProps) {
             <span className="text-foreground font-medium">
               Community Wolf Labs
             </span>{" "}
-            (Risk &amp; Spatial Intelligence).
+            (Risk Intelligence &amp; Spatial Intelligence).
           </p>
         </div>
 

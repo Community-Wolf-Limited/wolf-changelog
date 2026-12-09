@@ -10,7 +10,7 @@ export const siteConfig = {
     "Namola",
     "Buzzer",
     "Community Wolf Labs",
-    "Risk",
+    "Risk Intelligence",
     "Spatial Intelligence",
     "Changelog",
   ],

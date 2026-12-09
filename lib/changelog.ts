@@ -43,7 +43,7 @@ const source = loader({
 })
 
 const LAB_ORDER: Record<string, number> = {
-  Risk: 1,
+  "Risk Intelligence": 1,
   "Spatial Intelligence": 2,
 }
 

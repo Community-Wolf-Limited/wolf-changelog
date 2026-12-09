@@ -22,7 +22,7 @@ Every entry lives under `changelog/<pillar>/`:
 - `namola/` — **Namola** (consumer and family personal safety apps, emergency response, subscriptions)
 - `buzzer/` — **Buzzer** (community and organisational safety networks, control-room platform)
 - `labs/` — **Community Wolf Labs** (foundational R&D; requires `lab:` in frontmatter):
-  - `lab: "Risk"` — Risk intelligence, scoring, forecasting, and developer APIs
+  - `lab: "Risk Intelligence"` — Risk intelligence, scoring, forecasting, and developer APIs
   - `lab: "Spatial Intelligence"` — 4D site reconstruction, visual positioning, and spatial capture R&D
   - *(Any future Lab added to `sources.json`)*
 
@@ -81,7 +81,7 @@ Never expose third-party brands, security/response partners, advertising platfor
    date: "YYYY-MM-DD"
    tags: ["Operations", "Telemetry"]
    period: "Weekly Update" # or "Monthly Milestone"
-   lab: "Risk"             # Required inside changelog/labs/
+   lab: "Risk Intelligence" # Required inside changelog/labs/
    ---
    ```
 4. **Self-audit before verifying:**

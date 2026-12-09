@@ -5,7 +5,7 @@ Public velocity record for **Community Wolf** (`https://changelog.communitywolf.
 - **Outpost** — Operations platform, guard field apps, body-worn telemetry, and command tools
 - **Namola** — Consumer and family personal safety apps, emergency response, and subscriptions
 - **Buzzer** — Community and organisational safety networks and control-room infrastructure
-- **Community Wolf Labs** — Foundational R&D in **Risk** and **Spatial Intelligence**
+- **Community Wolf Labs** — Foundational R&D in **Risk Intelligence** and **Spatial Intelligence**
 
 ## Getting Started
 

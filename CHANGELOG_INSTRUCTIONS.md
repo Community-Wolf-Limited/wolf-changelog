@@ -12,7 +12,7 @@ Entries live under `changelog/<pillar>/`:
 - `changelog/namola/` — **Namola** (consumer and family personal safety apps, emergency dispatch, subscription platform)
 - `changelog/buzzer/` — **Buzzer** (community and organisational safety networks, control-room operations, platform services)
 - `changelog/labs/` — **Community Wolf Labs** (foundational R&D, requiring `lab:` in frontmatter):
-  - `lab: "Risk"` — Risk intelligence, scoring, forecasting, and developer APIs (formerly SIA)
+  - `lab: "Risk Intelligence"` — Risk intelligence, scoring, forecasting, and developer APIs (formerly SIA)
   - `lab: "Spatial Intelligence"` — 4D site reconstruction, spatial capture, and mapping R&D
 
 > As capabilities developed in Labs graduate into product surfaces, those integrations are recorded in the receiving product pillar's milestones.
@@ -43,7 +43,7 @@ description: "One or two sentences explaining what moved and why it matters."
 date: "YYYY-MM-DD"
 tags: ["Operations", "Mobile", "Telemetry"]
 period: "Weekly Update" # or "Monthly Milestone"
-lab: "Risk"             # Required inside changelog/labs/ ("Risk" or "Spatial Intelligence")
+lab: "Risk Intelligence" # Required inside changelog/labs/ ("Risk Intelligence" or "Spatial Intelligence")
 images: ["demo.png"]    # Optional: files in public/changelog/<pillar>/images/
 ---
 ```
