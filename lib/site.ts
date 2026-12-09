@@ -1,12 +1,18 @@
 export const siteConfig = {
-  name: "Changelog",
+  name: "Community Wolf Changelog",
   url: "https://changelog.communitywolf.com/",
-  description: "A changelog for Community Wolf.",
-  links: {
-
-  },
+  description:
+    "Product and engineering velocity across Outpost, Namola, Buzzer, and Community Wolf Labs.",
+  links: {},
   keywords: [
-
+    "Community Wolf",
+    "Outpost",
+    "Namola",
+    "Buzzer",
+    "Community Wolf Labs",
+    "Risk Intelligence",
+    "Spatial Intelligence",
+    "Changelog",
   ],
 }
 

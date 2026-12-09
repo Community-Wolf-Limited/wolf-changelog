@@ -18,6 +18,8 @@ export interface ChangelogData {
   version?: string
   tags?: string[]
   images?: string[]
+  lab?: string
+  period?: string
   body: ComponentType
 }
 
@@ -39,6 +41,11 @@ const source = loader({
     files: mdxSource.files(),
   },
 })
+
+const LAB_ORDER: Record<string, number> = {
+  "Risk Intelligence": 1,
+  "Spatial Intelligence": 2,
+}
 
 export function getProductFromPath(filePath: string): string {
   const segments = filePath.split("/")
@@ -96,14 +103,38 @@ export function discoverProducts(): Product[] {
   })
 }
 
+export function discoverLabs(productSlug: string): string[] {
+  const labs = new Set<string>()
+  getAllChangelogs().forEach((entry) => {
+    if (entry.product === productSlug && entry.data.lab) {
+      labs.add(entry.data.lab)
+    }
+  })
+
+  return Array.from(labs).sort((a, b) => {
+    const orderA = LAB_ORDER[a] ?? 100
+    const orderB = LAB_ORDER[b] ?? 100
+    if (orderA !== orderB) return orderA - orderB
+    return a.localeCompare(b)
+  })
+}
+
 export function getChangelogsByProduct(
-  product: string | null
+  product: string | null,
+  lab?: string | null
 ): (ChangelogPage & { product: string })[] {
   const all = getAllChangelogs()
 
-  const filtered = product ? all.filter((c) => c.product === product) : all
+  const filtered = all.filter((c) => {
+    if (product && c.product !== product) return false
+    if (lab && c.data.lab !== lab) return false
+    return true
+  })
 
-  return filtered.sort(
-    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
-  )
+  return filtered.sort((a, b) => {
+    const dateDiff =
+      new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+    if (dateDiff !== 0) return dateDiff
+    return (b.file?.path || "").localeCompare(a.file?.path || "")
+  })
 }

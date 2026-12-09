@@ -1,90 +1,42 @@
-# Changelog Template
+# Community Wolf Group Changelog
 
-A minimal changelog template built using Next.js. Used to showcase product releases, features, and bug fixes in chronological order.
+Public velocity record for **Community Wolf** (`https://changelog.communitywolf.com`), tracking product and engineering milestones across:
 
-## Features
-
-- ✨ **Timeline Design** - Visual timeline with dates and versions
-- 🌙 **Dark Mode** - Automatic theme switching
-- 📱 **Responsive** - Optimized for all devices
-- 🔄 **MDX Support** - Write changelog entries in MDX
-- ⚡ **Fast** - Built with Next.js 15 and React Server Components
-
-## Project Structure
-
-```
-changelog-template/
-├── app/                    # Next.js App Router
-│   ├── layout.tsx
-│   ├── page.tsx
-│   ├── metadata.ts
-│   └── opengraph-image.tsx
-├── changelog/content/      # MDX changelog entries
-├── components/             # React components
-│   ├── ui/                 # UI components
-│   ├── theme-provider.tsx
-│   └── theme-toggle.tsx
-├── lib/                    # Utilities
-├── public/                 # Static assets
-├── mdx-components.tsx      # MDX component overrides
-└── source.config.ts        # Fumadocs configuration
-```
+- **Outpost** — Operations platform, guard field apps, body-worn telemetry, and command tools
+- **Namola** — Consumer and family personal safety apps, emergency response, and subscriptions
+- **Buzzer** — Community and organisational safety networks and control-room infrastructure
+- **Community Wolf Labs** — Foundational R&D in **Risk Intelligence** and **Spatial Intelligence**
 
 ## Getting Started
 
-1. Install dependencies:
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Updating the Changelog from GitHub
+
+Tracked repositories across `Community-Wolf-Limited`, `namola-app`, and `Buzzer-Community` are configured in `sources.json` (private investor, brain, and internal-only repos are explicitly excluded).
 
 ```bash
-pnpm install
+# 1. Collect merged PRs and releases across all 3 GitHub orgs into .changelog-work/ (gitignored)
+npm run changelog:collect -- --since 2026-12-01 --until 2026-12-09
+
+# 2. Author or update MDX entries under changelog/{outpost,namola,buzzer,labs}/
+#    See CHANGELOG_INSTRUCTIONS.md for frontmatter, Labs tags, and public redaction rules.
+
+# 3. Validate structure, media references, and public redaction lint
+npm run changelog:verify-core
+
+# 4. Verify production build
+npm run build
 ```
-
-2. Run development server:
-
-```bash
-pnpm dev
-```
-
-3. Open [http://localhost:3000](http://localhost:3000)
-
-## Adding Changelog Entries
-
-Create a new MDX file in `changelog/content/` with format `YYYY-MM-DD.mdx`:
-
-```mdx
----
-title: "Your Update Title"
-description: "Brief description"
-date: "2025-06-15"
-tags: ["Feature", "Bug Fix"]
-version: "1.2"
----
-
-Your changelog content here...
-```
-
-## Scripts
-
-- `pnpm dev` - Development server
-- `pnpm build` - Build for production
-- `pnpm start` - Start production server
-- `pnpm lint` - Run linting
 
 ## Tech Stack
 
-- **Framework**: Next.js 15
+- **Framework**: Next.js 15 (App Router)
 - **Content**: Fumadocs MDX
-- **Styling**: Tailwind CSS
-- **UI**: shadcn/ui components
-- **TypeScript**: Full type safety
-
-## Deployment
-
-Deploy to any Next.js compatible platform:
-
-- [Vercel](https://vercel.com) (recommended)
-- [Netlify](https://netlify.com)
-- [Cloudflare Pages](https://pages.cloudflare.com)
-
-## License
-
-MIT License
+- **Styling**: Tailwind CSS v4 + Wolf Design System tokens
+- **TypeScript**: Strict type checking

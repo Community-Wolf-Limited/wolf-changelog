@@ -20,6 +20,8 @@ export const { docs, meta } = defineDocs({
       tags: z.array(z.string()).optional(),
       version: z.string().optional(),
       images: z.array(z.string()).optional(),
+      lab: z.string().optional(),
+      period: z.string().optional(),
     }),
   },
 })
