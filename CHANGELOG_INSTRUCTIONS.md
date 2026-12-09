@@ -2,6 +2,8 @@
 
 This repository powers the public **Community Wolf Group Changelog** (`https://changelog.communitywolf.com`), recording product and engineering velocity across the entire group: **what moved and why**.
 
+> **Agent Skill:** AI agents authoring or reviewing entries must follow [group-changelog-authoring](.agents/skills/group-changelog-authoring/SKILL.md), which enforces generalising all third-party partners, advertising/analytics platforms, vendors, and internal stack names.
+
 ## Pillar Taxonomy
 
 Entries live under `changelog/<pillar>/`:
