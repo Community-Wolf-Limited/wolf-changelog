@@ -1,0 +1,92 @@
+{
+  "pillars": {
+    "outpost": {
+      "displayName": "Outpost",
+      "repos": [
+        "Community-Wolf-Limited/wolf-server",
+        "Community-Wolf-Limited/wolf-enterprise-frontend",
+        "Community-Wolf-Limited/outpostagents-guard-app",
+        "Community-Wolf-Limited/wolf-bodycam-gateway",
+        "Community-Wolf-Limited/outpost-device-manager-poc",
+        "Community-Wolf-Limited/wolf-cron-workers",
+        "Community-Wolf-Limited/patrol-helper",
+        "Community-Wolf-Limited/wolf-community-frontend",
+        "Community-Wolf-Limited/wolf-whatsapp-server",
+        "Community-Wolf-Limited/wolf-baileys",
+        "Community-Wolf-Limited/wolf-wa-gateway",
+        "Community-Wolf-Limited/wolf-webhook-dispatcher-go",
+        "Community-Wolf-Limited/outpost",
+        "Community-Wolf-Limited/outpost-website",
+        "Community-Wolf-Limited/wolf-website"
+      ]
+    },
+    "namola": {
+      "displayName": "Namola",
+      "repos": [
+        "namola-app/api-v2",
+        "namola-app/namola-android",
+        "namola-app/user-ios",
+        "namola-app/control-v2",
+        "namola-app/namola-payments-admin-platform",
+        "namola-app/namola-business-portal",
+        "namola-app/newsfeed-api",
+        "namola-app/location-api",
+        "namola-app/namola-website"
+      ]
+    },
+    "buzzer": {
+      "displayName": "Buzzer",
+      "repos": [
+        "Buzzer-Community/buzzer-api",
+        "Buzzer-Community/buzzer-flutter",
+        "Buzzer-Community/buzzer-control-v2",
+        "Buzzer-Community/buzzerv3",
+        "Buzzer-Community/buzzer-svc-aura-js",
+        "Buzzer-Community/buzzer-svc-organization-js",
+        "Buzzer-Community/buzzer-svc-jobs-js",
+        "Buzzer-Community/buzzer-svc-geofence-event-js",
+        "Buzzer-Community/buzzer-svc-paystack-js",
+        "Buzzer-Community/buzzer-svc-broadcast-js",
+        "Buzzer-Community/buzzer-svc-otp-twilio-js",
+        "Buzzer-Community/buzzer-acceptance-pipeline-js",
+        "Buzzer-Community/buzzer-db",
+        "Buzzer-Community/buzzer-ci-runners",
+        "Buzzer-Community/buzzer-website",
+        "Buzzer-Community/SafeNav"
+      ]
+    },
+    "labs": {
+      "displayName": "Community Wolf Labs",
+      "labs": {
+        "Risk": [
+          "Community-Wolf-Limited/wolf-sia-platform",
+          "Community-Wolf-Limited/sia-api-platform",
+          "Community-Wolf-Limited/wolf-safety-router",
+          "Community-Wolf-Limited/sia-v2-demo",
+          "Community-Wolf-Limited/sia-toolkit",
+          "Community-Wolf-Limited/sia-cron-workers",
+          "Community-Wolf-Limited/community-wolf-sia-website",
+          "Community-Wolf-Limited/safety-intelligence-api-demo",
+          "Community-Wolf-Limited/chicago-crime-data-pipeline"
+        ],
+        "Spatial Intelligence": [
+          "Community-Wolf-Limited/outpost-spatial-lab"
+        ]
+      }
+    }
+  },
+  "excludedRepos": [
+    "Community-Wolf-Limited/wolf-investor-frontend",
+    "Community-Wolf-Limited/wolf-brain",
+    "Community-Wolf-Limited/wolf-changelog",
+    "Community-Wolf-Limited/wolf-docs",
+    "Community-Wolf-Limited/not-another-pitch-deck-for-seed",
+    "Community-Wolf-Limited/wolf-animations",
+    "Community-Wolf-Limited/screenrecorder",
+    "Community-Wolf-Limited/agency-agents",
+    "Community-Wolf-Limited/worldmonitor",
+    "namola-app/namola-brain",
+    "Buzzer-Community/buzzer-brain",
+    "Buzzer-Community/buzzer-designs"
+  ]
+}

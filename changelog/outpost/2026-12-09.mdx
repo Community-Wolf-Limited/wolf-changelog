@@ -1,0 +1,14 @@
+---
+title: "4G Body-Worn Camera Fleet, health alert latches, and off-patrol GPS telemetry"
+description: "Launched the 4G body-worn camera fleet and live telemetry stack, edge-triggered device health alerts, off-patrol phone GPS breadcrumbs, and the Global-Admin Command Center pilot."
+date: "2026-12-09"
+tags: ["Launch", "Telemetry", "Video"]
+period: "Weekly Update"
+---
+
+## Highlights
+
+- **4G Body-Worn Camera Fleet**: Shipped the dedicated bodycam gateway and enterprise Cameras workspace supporting live low-latency video/audio streaming, GPS tracking, remote device commands, perpetual evidence attribution, assignment history, soft-archiving, and an organisation recordings library.
+- **Unified device telemetry & alert latches**: Added live battery, storage, GPS lock (`gpsStatus`, `hdop`, satellite count), and camera-offline health latches surfaced across Guard Devices, Device Settings, Staff Directory, and control-room banners.
+- **Off-patrol phone GPS & privacy controls**: Added throttled off-patrol phone GPS breadcrumbs (`>= 60 s` / `>= 15 m`) with organisation-wide and per-device enablement toggles.
+- **Command Center pilot & security hardening**: Built the unified Global-Admin Command Center (`/enterprise/command`) with composable map layers, bodycam FOV heading frustums, phone-to-bodycam separation tethers, 2-hour breadcrumb trails, floating PiP live video dock, and enforced CSP/clickjacking security headers.

@@ -1,0 +1,30 @@
+---
+title: "Safety router (Go) — public hex auth, CORS, and enterprise rate limits"
+description: "Go service updates so public map hex endpoints behave correctly for unauthenticated reads, browser origins are locked down, and enterprise traffic gets appropriate rate limits."
+date: "2026-03-23"
+tags: ["Security", "Enhancement", "Enterprise", "Platform"]
+version: "1.0"
+lab: "Risk"
+---
+
+## What's New
+
+- **Stack**: These changes ship in **`wolf-safety-router`**, the **Go** service behind public hex/config traffic and related routing (not the Node `wolf-server`).
+
+## Improvements
+
+- **Public hex reads**: **`GET /hexes/all`** and **`GET /hexes/config`** are **exempt from auth** where appropriate so the **public map** can load configuration and hex data **without a session**, while authenticated routes keep normal rules.
+- **CORS for public data**: Public hex responses only allow **trusted Community Wolf web origins** (e.g. **`*.communitywolf.com`**) instead of wide-open browser origins.
+- **Enterprise vs anonymous**: **Rate limiting** distinguishes **enterprise** clients from anonymous traffic so dashboards are less likely to be throttled under normal load.
+- **Refactors**: **Wildcard CORS** handling and related **auth** paths were tightened with **lint** fixes in the Go handlers and middleware.
+
+## Bug Fixes
+
+- **Auth middleware**: Public configuration and hex requests are no longer blocked incorrectly by authentication checks.
+- **Lint and quality**: Small cleanups in **routing** and **CORS** code paths for maintainability.
+
+## Engineering reference
+
+- **Window**: All `main` activity for this release landed on **2026-03-23** (no further merges on `main` on **2026-03-24** or **2026-03-25** in this audit).
+- **Commits (chronological)**: `95b7d9d` — exempt public hex GETs from auth; `28c0f7b` — restrict public hex CORS; `9dd60a3` — enterprise rate limits + CORS/auth follow-up.
+- **Full diff artifact (Go tree)**: `internal/git-audits/2026-03-22-to-03-25/wolf-safety-router-full.diff` (range `95b7d9d^..origin/main` at time of export).

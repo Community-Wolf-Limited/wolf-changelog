@@ -7,14 +7,14 @@ export const metadata: Metadata = {
   keywords: siteConfig.keywords,
   authors: [
     {
-      name: "Magic UI",
-      url: "https://magicui.design",
+      name: "Community Wolf",
+      url: "https://www.communitywolf.com",
     },
   ],
-  creator: "magicuidesign",
+  creator: "Community Wolf",
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_GB",
     url: siteConfig.url,
     title: siteConfig.name,
     description: siteConfig.description,
@@ -24,7 +24,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    creator: "@magicuidesign",
   },
   robots: {
     index: true,

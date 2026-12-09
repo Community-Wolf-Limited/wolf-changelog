@@ -5,19 +5,49 @@ import { WolfIcon } from "@/components/wolf-icon"
 import { ChangelogTabs } from "@/components/changelog-tabs"
 import { ChangelogMediaGallery } from "@/components/changelog-media-gallery"
 import {
+  discoverLabs,
   discoverProducts,
   getChangelogsByProduct,
 } from "@/lib/changelog"
 import { formatDate } from "@/lib/utils"
 
+const ARCHIVE_CUTOFF = "2026-04-01"
+
 interface PageProps {
-  searchParams: Promise<{ product?: string }>
+  searchParams: Promise<{ product?: string; lab?: string; archive?: string }>
+}
+
+function buildFilterUrl(params: {
+  product?: string
+  lab?: string
+  archive?: string
+}) {
+  const qs = new URLSearchParams()
+  if (params.product) qs.set("product", params.product)
+  if (params.lab && params.product === "labs") qs.set("lab", params.lab)
+  if (params.archive) qs.set("archive", params.archive)
+  const str = qs.toString()
+  return str ? `/?${str}` : "/"
 }
 
 export default async function HomePage({ searchParams }: PageProps) {
-  const { product } = await searchParams
+  const { product, lab, archive } = await searchParams
+  const activeLab = product === "labs" ? lab || null : null
+  const showArchive = archive === "1"
+
   const products = discoverProducts()
-  const changelogs = getChangelogsByProduct(product || null)
+  const labs = discoverLabs("labs")
+  const allMatching = getChangelogsByProduct(product || null, activeLab)
+
+  const recentEntries = allMatching.filter(
+    (entry) => entry.data.date >= ARCHIVE_CUTOFF
+  )
+  const earlierEntriesCount = allMatching.length - recentEntries.length
+  const hasRecentAndArchive =
+    recentEntries.length > 0 && earlierEntriesCount > 0
+
+  const changelogs =
+    showArchive || recentEntries.length === 0 ? allMatching : recentEntries
 
   return (
     <div className="min-h-screen bg-background relative">
@@ -33,7 +63,9 @@ export default async function HomePage({ searchParams }: PageProps) {
               >
                 <WolfIcon size={28} className="text-foreground" />
               </Link>
-              <h1 className="text-xl font-semibold tracking-tight">Changelog</h1>
+              <h1 className="text-xl font-semibold tracking-tight">
+                Changelog
+              </h1>
             </div>
             <ThemeToggle />
           </div>
@@ -41,9 +73,22 @@ export default async function HomePage({ searchParams }: PageProps) {
       </div>
 
       {/* Timeline with Tabs */}
-      <div className="max-w-5xl mx-auto px-6 lg:px-10 pt-10">
+      <div className="max-w-5xl mx-auto px-6 lg:px-10 pt-10 pb-16">
+        <div className="mb-6 max-w-2xl">
+          <p className="text-sm text-muted-foreground">
+            Product and engineering velocity across{" "}
+            <span className="text-foreground font-medium">Outpost</span>,{" "}
+            <span className="text-foreground font-medium">Namola</span>,{" "}
+            <span className="text-foreground font-medium">Buzzer</span>, and{" "}
+            <span className="text-foreground font-medium">
+              Community Wolf Labs
+            </span>{" "}
+            (Risk &amp; Spatial Intelligence).
+          </p>
+        </div>
+
         <Suspense fallback={null}>
-          <ChangelogTabs products={products} />
+          <ChangelogTabs products={products} labs={labs} />
         </Suspense>
 
         {/* Product description */}
@@ -58,7 +103,17 @@ export default async function HomePage({ searchParams }: PageProps) {
             const MDX = changelog.data.body
             const date = new Date(changelog.data.date)
             const formattedDate = formatDate(date)
-            const productInfo = products.find((p) => p.slug === changelog.product)
+            const productInfo = products.find(
+              (p) => p.slug === changelog.product
+            )
+
+            const pillarBadgeLabel = !product
+              ? changelog.data.lab && productInfo
+                ? `${productInfo.displayName} · ${changelog.data.lab}`
+                : productInfo?.displayName
+              : product === "labs" && !activeLab && changelog.data.lab
+                ? changelog.data.lab
+                : null
 
             return (
               <div key={changelog.url} className="relative">
@@ -70,16 +125,23 @@ export default async function HomePage({ searchParams }: PageProps) {
                       </time>
 
                       {changelog.data.version && (
-                        <div className="inline-flex relative z-10 items-center justify-center w-10 h-10 text-foreground border border-border rounded-lg text-sm font-bold">
+                        <div className="inline-flex relative z-10 items-center justify-center px-2.5 h-8 min-w-10 text-foreground border border-border rounded-lg text-xs font-bold">
                           {changelog.data.version}
                         </div>
                       )}
 
-                      {/* Product badge when viewing "All" */}
-                      {!product && products.length > 1 && productInfo && (
+                      {pillarBadgeLabel && (
                         <div className="mt-2">
-                          <span className="text-xs px-2 py-1 bg-muted text-muted-foreground rounded-lg">
-                            {productInfo.displayName}
+                          <span className="inline-block text-xs px-2 py-1 bg-muted text-muted-foreground rounded-lg">
+                            {pillarBadgeLabel}
+                          </span>
+                        </div>
+                      )}
+
+                      {changelog.data.period && (
+                        <div className="mt-1.5">
+                          <span className="text-[11px] font-medium text-muted-foreground/80">
+                            {changelog.data.period}
                           </span>
                         </div>
                       )}
@@ -101,32 +163,36 @@ export default async function HomePage({ searchParams }: PageProps) {
                         </h2>
 
                         {/* Tags */}
-                        {changelog.data.tags && changelog.data.tags.length > 0 && (
-                          <div className="flex flex-wrap gap-2">
-                            {changelog.data.tags.map((tag: string) => (
-                              <span
-                                key={tag}
-                                className="h-6 w-fit px-2 text-xs font-medium bg-muted text-muted-foreground rounded-lg border flex items-center justify-center"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        )}
+                        {changelog.data.tags &&
+                          changelog.data.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-2">
+                              {changelog.data.tags.map((tag: string) => (
+                                <span
+                                  key={tag}
+                                  className="h-6 w-fit px-2 text-xs font-medium bg-muted text-muted-foreground rounded-lg border flex items-center justify-center"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
                         {/* Description */}
                         {changelog.data.description && (
-                          <p className="text-base text-muted-foreground mt-1">{changelog.data.description}</p>
+                          <p className="text-base text-muted-foreground mt-1">
+                            {changelog.data.description}
+                          </p>
                         )}
                       </div>
 
                       {/* Images/videos from frontmatter (rendered as a slideshow + lightbox when multiple exist) */}
-                      {changelog.data.images && changelog.data.images.length > 0 && (
-                        <ChangelogMediaGallery
-                          title={changelog.data.title}
-                          productSlug={changelog.product}
-                          fileNames={changelog.data.images}
-                        />
-                      )}
+                      {changelog.data.images &&
+                        changelog.data.images.length > 0 && (
+                          <ChangelogMediaGallery
+                            title={changelog.data.title}
+                            productSlug={changelog.product}
+                            fileNames={changelog.data.images}
+                          />
+                        )}
 
                       <div className="prose prose-sm dark:prose-invert max-w-none prose-h2:text-base prose-h2:mt-6 prose-h2:mb-3 prose-h3:text-sm prose-headings:scroll-mt-8 prose-headings:font-semibold prose-a:no-underline prose-headings:tracking-tight prose-headings:text-balance prose-p:tracking-tight prose-p:text-balance">
                         <MDX />
@@ -144,6 +210,31 @@ export default async function HomePage({ searchParams }: PageProps) {
             </div>
           )}
         </div>
+
+        {hasRecentAndArchive && (
+          <div className="mt-6 pt-6 border-t border-border/50 flex justify-center">
+            {showArchive ? (
+              <Link
+                href={buildFilterUrl({ product, lab: activeLab || undefined })}
+                className="px-4 py-2 text-sm font-medium rounded-lg border border-border text-muted-foreground hover:text-foreground hover:border-foreground/50 transition-colors"
+              >
+                Hide earlier archive
+              </Link>
+            ) : (
+              <Link
+                href={buildFilterUrl({
+                  product,
+                  lab: activeLab || undefined,
+                  archive: "1",
+                })}
+                className="px-4 py-2 text-sm font-medium rounded-lg border border-border text-muted-foreground hover:text-foreground hover:border-foreground/50 transition-colors"
+              >
+                View earlier archive ({earlierEntriesCount}{" "}
+                {earlierEntriesCount === 1 ? "entry" : "entries"})
+              </Link>
+            )}
+          </div>
+        )}
       </div>
     </div>
   )

@@ -1,16 +1,17 @@
 {
-  "name": "magicui-changelog",
+  "name": "wolf-changelog",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "fumadocs-mdx && NODE_OPTIONS=--no-experimental-webstorage next dev --turbopack",
-    "build": "fumadocs-mdx && NODE_OPTIONS=--no-experimental-webstorage next build",
-    "start": "NODE_OPTIONS=--no-experimental-webstorage next start",
+    "dev": "fumadocs-mdx && next dev --turbopack",
+    "build": "fumadocs-mdx && next build",
+    "start": "next start",
     "postinstall": "fumadocs-mdx",
     "lint": "next lint",
     "lint:fix": "next lint --fix",
     "format": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
     "format:write": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
+    "changelog:collect": "node scripts/collect-github-activity.mjs",
     "changelog:verify-core": "node scripts/verify-core-changelogs.mjs"
   },
   "dependencies": {
