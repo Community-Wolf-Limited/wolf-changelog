@@ -20,6 +20,7 @@ export interface ChangelogData {
   images?: string[]
   lab?: string
   period?: string
+  weight?: number
   body: ComponentType
 }
 

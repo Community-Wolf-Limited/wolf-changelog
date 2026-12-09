@@ -137,6 +137,14 @@ for (const slug of ALLOWED_PILLARS) {
       }
     }
 
+    if (fm.weight !== undefined) {
+      const wNum = typeof fm.weight === "string" && /^\d+$/.test(fm.weight) ? Number(fm.weight) : NaN;
+      if (!Number.isInteger(wNum) || wNum < 1 || wNum > 10) {
+        console.error(`${rel}: invalid 'weight' '${fm.weight}' (expected integer 1..10)`);
+        failed = true;
+      }
+    }
+
     if (Array.isArray(fm.images)) {
       for (const img of fm.images) {
         const imgPath = path.join(PUBLIC_CHANGELOG, slug, "images", img);
@@ -149,6 +157,14 @@ for (const slug of ALLOWED_PILLARS) {
 
     if (fm.date && fm.date >= PUBLIC_LINT_CUTOFF) {
       recentCount++;
+      const wRaw = fm.weight;
+      const wNum = typeof wRaw === "string" && /^\d+$/.test(wRaw) ? Number(wRaw) : NaN;
+      if (!Number.isInteger(wNum) || wNum < 1 || wNum > 10) {
+        console.error(
+          `${rel}: entries since ${PUBLIC_LINT_CUTOFF} must specify integer 'weight' (1..10)`
+        );
+        failed = true;
+      }
       for (const rule of RESTRICTED_PATTERNS) {
         const m = content.match(rule.re);
         if (m) {

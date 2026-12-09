@@ -22,6 +22,7 @@ export const { docs, meta } = defineDocs({
       images: z.array(z.string()).optional(),
       lab: z.string().optional(),
       period: z.string().optional(),
+      weight: z.number().int().min(1).max(10).optional(),
     }),
   },
 })

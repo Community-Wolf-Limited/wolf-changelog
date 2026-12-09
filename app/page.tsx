@@ -5,8 +5,13 @@ import { WolfIcon } from "@/components/wolf-icon"
 import { ChangelogTabs } from "@/components/changelog-tabs"
 import { ChangelogMediaGallery } from "@/components/changelog-media-gallery"
 import {
+  VelocitySwimlane,
+  type SwimlaneEntry,
+} from "@/components/velocity-swimlane"
+import {
   discoverLabs,
   discoverProducts,
+  getAllChangelogs,
   getChangelogsByProduct,
 } from "@/lib/changelog"
 import { formatDate } from "@/lib/utils"
@@ -48,6 +53,25 @@ export default async function HomePage({ searchParams }: PageProps) {
 
   const changelogs =
     showArchive || recentEntries.length === 0 ? allMatching : recentEntries
+
+  const swimlaneEntries: SwimlaneEntry[] = getAllChangelogs()
+    .filter((entry) => entry.data.date >= ARCHIVE_CUTOFF)
+    .sort((a, b) => a.data.date.localeCompare(b.data.date))
+    .map((entry) => ({
+      id: `entry-${entry.slugs.join("-")}`,
+      product: entry.product,
+      lab: entry.data.lab,
+      date: entry.data.date,
+      month: entry.data.date.slice(0, 7),
+      title: entry.data.title,
+      description: entry.data.description,
+      tags: entry.data.tags,
+      period: entry.data.period,
+      weight: entry.data.weight ?? 1,
+      isLaunch: Boolean(
+        entry.data.tags?.some((t) => t.toLowerCase() === "launch")
+      ),
+    }))
 
   return (
     <div className="min-h-screen bg-background relative">
@@ -98,6 +122,12 @@ export default async function HomePage({ searchParams }: PageProps) {
           </p>
         )}
 
+        <VelocitySwimlane
+          entries={swimlaneEntries}
+          activeProduct={product || null}
+          activeLab={activeLab}
+        />
+
         <div className="relative">
           {changelogs.map((changelog) => {
             const MDX = changelog.data.body
@@ -116,7 +146,11 @@ export default async function HomePage({ searchParams }: PageProps) {
                 : null
 
             return (
-              <div key={changelog.url} className="relative">
+              <div
+                key={changelog.url}
+                id={`entry-${changelog.slugs.join("-")}`}
+                className="relative scroll-mt-10"
+              >
                 <div className="flex flex-col md:flex-row gap-y-6">
                   <div className="md:w-48 flex-shrink-0">
                     <div className="md:sticky md:top-8 pb-10">
